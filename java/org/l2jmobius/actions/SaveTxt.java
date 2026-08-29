@@ -54,7 +54,7 @@ public class SaveTxt extends ActionTask
 			changeProgress(30.0);
 			ConfigWindow.save("FILE_SAVE_CURRENT_DIRECTORY", _file.getParentFile().toString());
 			changeProgress(50.0);
-			out.print(_l2clientdat.getTextPaneMain().getText());
+			out.print(_gui.getTextPaneMain().getText());
 			changeProgress(90.0);
 			out.close();
 		}

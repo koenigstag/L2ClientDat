@@ -62,14 +62,14 @@ public class SaveDat extends ActionTask
 				final Descriptor desc = DescriptorParser.getInstance().findDescriptorForFile(_chronicle, _file.getName().replace(".txt", ".dat"));
 				if (desc != null)
 				{
-					crypter = _l2clientdat.getEncryptor(_file);
+					crypter = _gui.getEncryptor(_file);
 					if (crypter == null)
 					{
 						shouldContinue = false;
 					}
 					else
 					{
-						buff = DescriptorWriter.parseData(this, 90.0, _file, crypter, desc, _l2clientdat.getTextPaneMain().getText().replace("\n", "\r\n"), false);
+						buff = DescriptorWriter.parseData(this, 90.0, _file, crypter, desc, _gui.getTextPaneMain().getText().replace("\n", "\r\n"), false);
 						if (isCancelled())
 						{
 							shouldContinue = false;
@@ -96,14 +96,14 @@ public class SaveDat extends ActionTask
 		}
 		else if (_file.getName().endsWith(".ini"))
 		{
-			crypter = _l2clientdat.getEncryptor(_file);
+			crypter = _gui.getEncryptor(_file);
 			if ((crypter == null) || isCancelled())
 			{
 				shouldContinue = false;
 			}
 			else
 			{
-				buff = _l2clientdat.getTextPaneMain().getText().replace("\n", "\r\n").getBytes();
+				buff = _gui.getTextPaneMain().getText().replace("\n", "\r\n").getBytes();
 			}
 		}
 		else
