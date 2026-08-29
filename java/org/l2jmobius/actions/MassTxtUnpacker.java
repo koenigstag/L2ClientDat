@@ -35,9 +35,9 @@ public class MassTxtUnpacker extends ActionTask
 	private final String _chronicle;
 	private final String _path;
 	
-	public MassTxtUnpacker(L2ClientDat l2ClientDat, String chronicle, String path)
+	public MassTxtUnpacker(TaskHost taskHost, String chronicle, String path)
 	{
-		super(l2ClientDat);
+		super(taskHost);
 		_chronicle = chronicle;
 		_path = path;
 	}

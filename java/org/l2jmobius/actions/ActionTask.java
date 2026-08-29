@@ -22,20 +22,18 @@ import java.util.concurrent.ExecutionException;
 
 import javax.swing.SwingWorker;
 
-import org.l2jmobius.L2ClientDat;
-
 public abstract class ActionTask extends SwingWorker<Void, Void> implements PropertyChangeListener
 {
-	protected final L2ClientDat _l2clientdat;
+	protected final TaskHost _l2clientdat;
 	private double _progress = 0.0;
-	
-	public ActionTask(L2ClientDat l2clientdat)
+
+	public ActionTask(TaskHost l2clientdat)
 	{
 		_l2clientdat = l2clientdat;
 		addPropertyChangeListener(this);
 	}
-	
-	public L2ClientDat getL2ClientDat()
+
+	public TaskHost getTaskHost()
 	{
 		return _l2clientdat;
 	}

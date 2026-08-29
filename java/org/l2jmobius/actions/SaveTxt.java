@@ -30,10 +30,12 @@ public class SaveTxt extends ActionTask
 	private static final Logger LOGGER = Logger.getLogger(SaveTxt.class.getName());
 	
 	private final File _file;
-	
+	private final L2ClientDat _gui;
+
 	public SaveTxt(L2ClientDat l2ClientDat, File file)
 	{
 		super(l2ClientDat);
+		_gui = l2ClientDat;
 		_file = file;
 	}
 	
