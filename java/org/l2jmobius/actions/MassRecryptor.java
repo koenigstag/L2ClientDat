@@ -36,9 +36,9 @@ public class MassRecryptor extends ActionTask
 {
 	private final String _path;
 	
-	public MassRecryptor(L2ClientDat l2ClientDat, String path)
+	public MassRecryptor(TaskHost taskHost, String path)
 	{
-		super(l2ClientDat);
+		super(taskHost);
 		_path = path;
 	}
 	

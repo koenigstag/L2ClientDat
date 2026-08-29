@@ -37,10 +37,12 @@ public class SaveDat extends ActionTask
 	
 	private final File _file;
 	private final String _chronicle;
-	
+	private final L2ClientDat _gui;
+
 	public SaveDat(L2ClientDat l2ClientDat, File file, String chronicle)
 	{
 		super(l2ClientDat);
+		_gui = l2ClientDat;
 		_file = file;
 		_chronicle = chronicle;
 	}

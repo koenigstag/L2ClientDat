@@ -46,23 +46,25 @@ public class OpenDat extends ActionTask
 	
 	protected final String _structureChronicle;
 	protected final File _file;
-	
+	private final L2ClientDat _gui;
+
 	public static DatCrypter getLastDatCrypter(File file)
 	{
 		return LAST_DAT_CRYPTERS.get(file.getAbsolutePath().toLowerCase());
 	}
-	
+
 	public OpenDat(L2ClientDat l2ClientDat, String structureChronicle, File file)
 	{
 		super(l2ClientDat);
+		_gui = l2ClientDat;
 		_structureChronicle = structureChronicle;
 		_file = file;
 	}
-	
+
 	@Override
 	protected void action()
 	{
-		_l2clientdat.getTextPaneMain().cleanUp();
+		_gui.getTextPaneMain().cleanUp();
 		String result = null;
 		try
 		{
@@ -74,8 +76,8 @@ public class OpenDat extends ActionTask
 		}
 		finally
 		{
-			_l2clientdat.setEditorText((result != null) ? result : "");
-			_l2clientdat.getTextPaneMain().discardAllEdits();
+			_gui.setEditorText((result != null) ? result : "");
+			_gui.getTextPaneMain().discardAllEdits();
 		}
 	}
 	

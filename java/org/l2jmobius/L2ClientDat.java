@@ -69,6 +69,7 @@ import org.l2jmobius.actions.MassTxtUnpacker;
 import org.l2jmobius.actions.OpenDat;
 import org.l2jmobius.actions.SaveDat;
 import org.l2jmobius.actions.SaveTxt;
+import org.l2jmobius.actions.TaskHost;
 import org.l2jmobius.clientcryptor.crypt.DatCrypter;
 import org.l2jmobius.config.ConfigDebug;
 import org.l2jmobius.config.ConfigWindow;
@@ -77,7 +78,7 @@ import org.l2jmobius.util.Util;
 import org.l2jmobius.xml.CryptVersionParser;
 import org.l2jmobius.xml.DescriptorParser;
 
-public class L2ClientDat extends JFrame
+public class L2ClientDat extends JFrame implements TaskHost
 {
 	private static final Logger LOGGER = Logger.getLogger(L2ClientDat.class.getName());
 	
@@ -325,7 +326,13 @@ public class L2ClientDat extends JFrame
 		{
 			LOGGER.info(log);
 		}
-		
+
+		// No window (eg. running from the CLI entry point) -- nothing to append to.
+		if (_textPaneLog == null)
+		{
+			return;
+		}
+
 		if (!SwingUtilities.isEventDispatchThread())
 		{
 			SwingUtilities.invokeLater(() -> _textPaneLog.append(log + "\n"));

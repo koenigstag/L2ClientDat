@@ -42,9 +42,9 @@ public class MassTxtPacker extends ActionTask
 	private final String _chronicle;
 	private final String _path;
 	
-	public MassTxtPacker(L2ClientDat l2ClientDat, String chronicle, String path)
+	public MassTxtPacker(TaskHost taskHost, String chronicle, String path)
 	{
-		super(l2ClientDat);
+		super(taskHost);
 		_chronicle = chronicle;
 		_path = path;
 	}
