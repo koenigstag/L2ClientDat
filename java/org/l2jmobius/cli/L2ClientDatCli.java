@@ -216,10 +216,13 @@ public class L2ClientDatCli
 
 		final File inFile = new File(inPath);
 		final File outFile = new File(outPath);
+		final boolean isHtm = outFile.getName().toLowerCase().endsWith(".htm");
+		// .htm round-trips through UTF-16 (BOM-aware), matching OpenDat.start() on the decode
+		// side; everything else is UTF-8, like the rest of the tool.
 		// Normalize to LF first, then expand to CRLF -- the GUI gets this for free from a JTextArea
 		// DocumentFilter that forces \n on load; a plain file read has no such guarantee, so an
 		// input that already has CRLF (eg. straight from decode --out) would otherwise become \r\r\n.
-		final String data = new String(Files.readAllBytes(inFile.toPath()), StandardCharsets.UTF_8).replace("\r\n", "\n").replace("\n", "\r\n");
+		final String data = new String(Files.readAllBytes(inFile.toPath()), isHtm ? StandardCharsets.UTF_16 : StandardCharsets.UTF_8).replace("\r\n", "\n").replace("\n", "\r\n");
 
 		byte[] buff;
 		if (outFile.getName().endsWith(".dat") || outFile.getName().endsWith(".txt"))
@@ -237,6 +240,12 @@ public class L2ClientDatCli
 		else if (outFile.getName().endsWith(".ini"))
 		{
 			buff = data.getBytes();
+		}
+		else if (isHtm)
+		{
+			// The client ships .htm little endian with a BOM and the decode above consumes that
+			// BOM, so write it back explicitly -- getBytes(UTF_16) would emit big endian instead.
+			buff = ("\uFEFF" + data).getBytes(StandardCharsets.UTF_16LE);
 		}
 		else
 		{
@@ -345,7 +354,7 @@ public class L2ClientDatCli
 		System.out.println("  decode       --chronicle <name> --in <file> [--out <file>]");
 		System.out.println("               Decrypt and parse a single file. Prints to stdout unless --out is given.");
 		System.out.println("  encode       --chronicle <name> --encrypt <keyName> --in <file> --out <file>");
-		System.out.println("               Parse and encrypt a single .txt/.ini file back into its .dat/.ini form.");
+		System.out.println("               Parse and encrypt a single .txt/.ini/.htm file back into its .dat/.ini/.htm form.");
 		System.out.println("  list-chronicles");
 		System.out.println("               List the chronicle/structure names accepted by --chronicle.");
 		System.out.println("  list-encryptors");
